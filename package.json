@@ -1,0 +1,61 @@
+{
+  "name": "@silencedis/sorted-linked-list",
+  "version": "1.0.0",
+  "description": "A stable, always-sorted doubly linked list for TypeScript and modern JavaScript.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build",
+    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run package:check",
+    "package:check": "npm pack --dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/silencedis/sorted-linked-list-typescript.git"
+  },
+  "homepage": "https://github.com/silencedis/sorted-linked-list-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/silencedis/sorted-linked-list-typescript/issues"
+  },
+  "keywords": [
+    "data-structure",
+    "doubly-linked-list",
+    "linked-list",
+    "ordered-collection",
+    "sorted-list",
+    "stable-sort",
+    "typescript"
+  ],
+  "author": "Yurii Slobodeniuk",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "packageManager": "npm@11.12.1",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "eslint": "^10.8.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.65.0",
+    "vitest": "^4.1.10"
+  }
+}
